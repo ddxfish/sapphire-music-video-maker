@@ -35,8 +35,8 @@ function styles() {
     s.textContent = `
 .mv-wrap { container-type:inline-size; }
 .mv { display:flex; gap:20px; padding:16px 20px; align-items:flex-start; }
-@container (max-width:760px) { .mv { flex-direction:column; align-items:stretch; } .mv-main { width:100%; } .mv-head .mv-row { flex-wrap:wrap; } .mv-side { position:static !important; width:100% !important; } .mv-side .mv-list { flex-direction:row !important; overflow-x:auto; } .mv-item { min-width:180px; } .mv-main, .mv-edit, .mv-res { min-width:0 !important; } }
-.mv-side { width:230px; flex:none; display:flex; flex-direction:column; gap:8px; position:sticky; top:8px; }
+@container (max-width:760px) { .mv { flex-direction:column; align-items:stretch; } .mv-main { width:100%; } .mv-head .mv-row { flex-wrap:wrap; } .mv-side { position:static !important; width:100% !important; max-height:none !important; overflow-y:visible !important; } .mv-side .mv-list { flex-direction:row !important; overflow-x:auto; } .mv-item { min-width:180px; } .mv-main, .mv-edit, .mv-res { min-width:0 !important; } }
+.mv-side { width:230px; flex:none; display:flex; flex-direction:column; gap:8px; position:sticky; top:8px; max-height:calc(var(--mv-pane, 100vh) - 40px); overflow-y:auto; overscroll-behavior:contain; }
 .mv-main { flex:1; min-width:0; max-width:1240px; display:flex; flex-direction:column; gap:14px; }
 .mv-item { padding:6px; border:1px solid var(--border,#333); border-radius:var(--radius-md,10px); cursor:pointer; display:flex; gap:9px; align-items:center; background:var(--bg-secondary,transparent); transition:border-color .15s, background .15s; }
 .mv-item:hover { background:var(--bg-hover,rgba(255,255,255,.05)); }
@@ -279,7 +279,7 @@ function viewShots() {
 }
 
 function scroller() {                              // the hosts scroll a pane of their own, not the document
-    for (let el = root?.parentElement; el; el = el.parentElement) if (/(auto|scroll)/.test(getComputedStyle(el).overflowY)) return el;
+    for (let el = root; el; el = el.parentElement) if (/(auto|scroll)/.test(getComputedStyle(el).overflowY)) return el;
     return document.scrollingElement;
 }
 
@@ -732,9 +732,11 @@ export function render(container) {
     drawList(); drawHead(); drawBody();
     loadList().then(() => { if (st.tab === 'new') return; if (st.name && st.list.some(v => v.name === st.name)) load(!st.dirty); else if (st.list.length && st.tab !== 'setup') open(st.list[0].name); else { st.tab = 'setup'; drawList(); drawHead(); drawBody(); } });
     loadSetup();
+    const sc = scroller(), fit = () => container.style.setProperty('--mv-pane', (sc === document.scrollingElement ? innerHeight : sc.clientHeight) + 'px');
+    const ro = new ResizeObserver(fit); ro.observe(sc); fit();                         // the list scrolls on its own, as tall as the pane
     const timer = setInterval(() => { if (root === container) tick(); }, 2500);      // this mount's own poll: another mount's cleanup cannot stop it
     return () => {
-        clearInterval(timer); st.round++;
+        clearInterval(timer); ro.disconnect(); st.round++;
         container.removeEventListener('input', onInput); container.removeEventListener('change', onChange); container.removeEventListener('click', onClick); container.removeEventListener('keydown', onKey);
         window.removeEventListener('beforeunload', onLeave);
         if (root === container) root = null;

@@ -1,10 +1,10 @@
 {
   "plugin": "musicvideo",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "files": {
     "GUIDE.md": "sha256:88edb146c04a298bbc46bdf778fc6ad2cd06ad8150d96cdf3fea2c357e676089",
     "README.md": "sha256:10ff563c5d0e4d9cec15136c8842bcde5cc7d8ecd12ed1c3bf71787114da19c6",
-    "app/index.js": "sha256:25313d6b3fbced307c341d70c3db6533a6f6845d4dbedf87837c806259550c6b",
+    "app/index.js": "sha256:714aea81f1dcb7a19a4c4abbf1441f7452cb6c06bcc47d9324351d0fa8510d95",
     "daemon.py": "sha256:f48a79d2b2e4ea444bc092784ef9bee0f09d322fecedae72bc2826d3e5bfec2e",
     "describe.py": "sha256:51931e09b84a8cdac442fe3b953c9decf724c74074f61f59a8db1b5664872a5c",
     "director.py": "sha256:eabdd527d9599c09557ea3fa10e5ce8c269b8edf104d667ea1f4ede060a00365",
@@ -21,10 +21,10 @@
     "engine/thumb.py": "sha256:ac044806d9650d9634b7abdd38e6b6efcf00a638f62929fdbd1a2ae10672418c",
     "engine/yue2_takes.py": "sha256:34757ef274febdc70ca746c569b68a844a8fef6d113f74cba76573e0a8c353b3",
     "jobs.py": "sha256:6c2513b821d133ef8548ac57986c52612df84f18f59d422c18545921e7194d9d",
-    "plugin.json": "sha256:20f12e964adc9b0c220273a518a624e4122ba72e74e019850d67f2afd4739628",
+    "plugin.json": "sha256:a3eea2c3f81e91a66fb37483f68fbe5db9ed349a15a157784ea5ec5885b7a089",
     "routes/api.py": "sha256:1fee53cfba100db8c573f7fe31daa96625d0f2cd66786b325f6f5f6d88007dc6",
     "setup.py": "sha256:5176c80cb21b96b2bb5c169b6859d65229761865844a42c6f3c6af5620e86ae0",
     "tools/video_tools.py": "sha256:729b652808cab5676590eb64ec4a0c01a0999fba4d29a5158dda89df45c5a861"
   },
-  "signature": "Pdn3dvqBw2y4tr/YwRkTohdgSF93gowNvCpo3W12/jgtLYR78rJ3Qq5S24t3XFxItr/OYMQSioyrVeq/DEmABQ=="
+  "signature": "bW8B/kapflP8u1hOAsPuY6KmGdMfn2HM75Jd23eTYSRZNmwQ7K8/O2gFYVQxY1sk000QnEtPKWn+FFI4JXErAw=="
 }
